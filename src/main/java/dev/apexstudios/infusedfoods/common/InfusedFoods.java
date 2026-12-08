@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.RegisterCauldronFluidContentEvent;
 
 @Mod(InfusedFoods.ID)
@@ -22,7 +22,7 @@ public final class InfusedFoods {
         REGISTREE.registerEvents(modBus);
 
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(PotionCauldronInteractions::registerInteractions));
-        modBus.addListener(RegisterCauldronFluidContentEvent.class, event -> event.register(InfusionEntries.CAULDRON_BLOCK.value(), InfusionEntries.POTION_FLUID.value(), FluidType.BUCKET_VOLUME, LayeredCauldronBlock.LEVEL));
+        modBus.addListener(RegisterCauldronFluidContentEvent.class, event -> event.register(InfusionEntries.CAULDRON_BLOCK.value(), InfusionEntries.POTION_FLUID.value(), FluidInstance.BUCKET_VOLUME, LayeredCauldronBlock.LEVEL));
     }
 
     public static Identifier identifier(String identifier) {

@@ -16,7 +16,7 @@ final class IFLanguageProvider extends LanguageProvider {
         add(InfusionTags.ITEM_BLACKLIST, "Infusion Blacklist (Items)");
         add(InfusionTags.POTION_BLACKLIST, "Infusion Blacklist (Potions)");
         addBlock(InfusionEntries.CAULDRON_BLOCK, "Potion Cauldron");
-        addFluidType(InfusionEntries.POTION_FLUID_TYPE, "Potion");
+        addFluid(InfusionEntries.POTION_FLUID, "Potion");
         add(InfusionTags.CLEANSING_AGENT, "Cleansing Agents");
     }
 }
