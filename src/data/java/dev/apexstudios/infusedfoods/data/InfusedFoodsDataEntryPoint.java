@@ -19,6 +19,7 @@ public final class InfusedFoodsDataEntryPoint {
             event.createProvider(IFFluidTagsProvider::new);
             event.createProvider(IFLanguageProvider::new);
             event.createProvider(IFModelsProvider::new);
+            event.createProvider(IFDataMapProvider::new);
             event.createProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("InfusedFoods resources"), PackType.SERVER_DATA));
         });
 
