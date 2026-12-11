@@ -15,6 +15,6 @@ final class IFFluidTagsProvider extends FluidTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        tag(Tags.Fluids.POTION).add(InfusionEntries.POTION_FLUID.getKey());
+        tag(Tags.Fluids.POTION).add(InfusionEntries.POTION_FLUID.key());
     }
 }
