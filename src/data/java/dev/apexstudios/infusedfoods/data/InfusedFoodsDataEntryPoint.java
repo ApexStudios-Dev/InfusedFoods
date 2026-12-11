@@ -16,14 +16,14 @@ public final class InfusedFoodsDataEntryPoint {
 
     public InfusedFoodsDataEntryPoint(IEventBus modBus) {
         modBus.addListener(GatherDataEvent.Client.class, event -> {
-            event.createProvider(output -> DataGenUtil.metadata(output, PACK_DESC, PackType.SERVER_DATA));
-            event.createProvider(LangProvider::new);
-            event.createProvider(BlockTagProvider::new);
-            event.createProvider(ItemTagProvider::new);
-            event.createProvider(PotionTagProvider::new);
-            event.createProvider(FluidTagProvider::new);
-            event.createProvider(ModelProvider::new);
-            event.createProvider(DataMapProvider::new);
+            event.addProvider(output -> DataGenUtil.metadata(output, PACK_DESC, PackType.SERVER_DATA));
+            event.addProvider(LangProvider::new);
+            event.addProvider(BlockTagProvider::new);
+            event.addProvider(ItemTagProvider::new);
+            event.addProvider(PotionTagProvider::new);
+            event.addProvider(FluidTagProvider::new);
+            event.addProvider(ModelProvider::new);
+            event.addProvider(DataMapProvider::new);
         });
 
         modBus.addListener(GatherDataRegistryEntriesEvent.class, event -> event
