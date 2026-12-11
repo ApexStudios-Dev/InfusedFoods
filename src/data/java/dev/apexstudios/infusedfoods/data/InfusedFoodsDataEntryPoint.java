@@ -14,13 +14,14 @@ import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 public final class InfusedFoodsDataEntryPoint {
     public InfusedFoodsDataEntryPoint(IEventBus modBus) {
         modBus.addListener(GatherDataEvent.Client.class, event -> {
-            event.createProvider(IFPotionTagsProvider::new);
-            event.createBlockAndItemTags(IFBlockTagsProvider::new, IFItemTagsProvider::new);
-            event.createProvider(IFFluidTagsProvider::new);
-            event.createProvider(IFLanguageProvider::new);
-            event.createProvider(IFModelsProvider::new);
-            event.createProvider(IFDataMapProvider::new);
-            event.createProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("InfusedFoods resources"), PackType.SERVER_DATA));
+            event.addProvider(IFPotionTagsProvider::new);
+            event.addProvider(IFBlockTagsProvider::new);
+            event.addProvider(IFItemTagsProvider::new);
+            event.addProvider(IFFluidTagsProvider::new);
+            event.addProvider(IFLanguageProvider::new);
+            event.addProvider(IFModelsProvider::new);
+            event.addProvider(IFDataMapProvider::new);
+            event.addProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("InfusedFoods resources"), PackType.SERVER_DATA));
         });
 
         modBus.addListener(GatherDataRegistryEntriesEvent.class, event -> event.recipe(IFRecipesProvider::new));
