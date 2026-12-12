@@ -21,14 +21,14 @@ side = "BOTH"
 [[dependencies.infusedfoods]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4-alpha,27.1)"
+versionRange = "[26.4.0.25-alpha,27.1)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.infusedfoods]]
 modId = "apexcore"
 type = "required"
-versionRange = "[26.4-alpha,27.1)"
+versionRange = "[26.4.17-alpha,27.1)"
 [dependencies.infusedfoods.mc-publish]
 modrinth = "xl3myxch"
 curseforge = "550778"
