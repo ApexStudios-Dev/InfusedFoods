@@ -36,7 +36,7 @@ public final class InfusedFoodsClient {
             }
         }), InfusionEntries.CAULDRON_BLOCK.value()));
 
-        modBus.addListener(RegisterFluidModelsEvent.class, event -> event.register(new FluidModel.Unbaked(
+        modBus.addListener(RegisterFluidModelsEvent.class, event -> event.register(InfusionEntries.POTION_FLUID, new FluidModel.Unbaked(
                 FluidStateModelSet.WATER_MODEL.stillMaterial(),
                 FluidStateModelSet.WATER_MODEL.flowingMaterial(),
                 FluidStateModelSet.WATER_MODEL.overlayMaterial(),
@@ -50,8 +50,7 @@ public final class InfusedFoodsClient {
                     public int colorAsStack(FluidStack stack) {
                         return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getColorOr(PotionContents.BASE_POTION_COLOR);
                     }
-                }),
-                InfusionEntries.POTION_FLUID
+                })
         ));
     }
 }
