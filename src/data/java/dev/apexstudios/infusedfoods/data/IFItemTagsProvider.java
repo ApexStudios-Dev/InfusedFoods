@@ -1,6 +1,5 @@
 package dev.apexstudios.infusedfoods.data;
 
-import dev.apexstudios.infusedfoods.common.InfusedFoods;
 import dev.apexstudios.infusedfoods.common.util.InfusionTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -12,7 +11,7 @@ import net.neoforged.neoforge.common.Tags;
 
 final class IFItemTagsProvider extends TagsProvider<Item> {
     IFItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.ITEM, lookupProvider, InfusedFoods.ID);
+        super(output, Registries.ITEM, lookupProvider);
     }
 
     @SuppressWarnings("unchecked")

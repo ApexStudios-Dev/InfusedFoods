@@ -1,6 +1,5 @@
 package dev.apexstudios.infusedfoods.data;
 
-import dev.apexstudios.infusedfoods.common.InfusedFoods;
 import dev.apexstudios.infusedfoods.common.util.InfusionEntries;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -19,7 +18,7 @@ import net.minecraft.world.level.block.LayeredCauldronBlock;
 
 final class IFModelsProvider extends ModelProvider {
     IFModelsProvider(PackOutput output) {
-        super(output, InfusedFoods.ID);
+        super(output);
     }
 
     @Override

@@ -1,6 +1,5 @@
 package dev.apexstudios.infusedfoods.data;
 
-import dev.apexstudios.infusedfoods.common.InfusedFoods;
 import dev.apexstudios.infusedfoods.common.util.InfusionTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -12,7 +11,7 @@ import net.minecraft.world.item.alchemy.PotionIds;
 
 final class IFPotionTagsProvider extends TagsProvider<Potion> {
     IFPotionTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.POTION, lookupProvider, InfusedFoods.ID);
+        super(output, Registries.POTION, lookupProvider);
     }
 
     @Override

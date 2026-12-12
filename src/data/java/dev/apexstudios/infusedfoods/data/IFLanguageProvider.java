@@ -1,6 +1,5 @@
 package dev.apexstudios.infusedfoods.data;
 
-import dev.apexstudios.infusedfoods.common.InfusedFoods;
 import dev.apexstudios.infusedfoods.common.util.InfusionEntries;
 import dev.apexstudios.infusedfoods.common.util.InfusionTags;
 import net.minecraft.data.PackOutput;
@@ -8,7 +7,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 
 final class IFLanguageProvider extends LanguageProvider {
     IFLanguageProvider(PackOutput output) {
-        super(output, InfusedFoods.ID, "en_us");
+        super(output, "en_us");
     }
 
     @Override

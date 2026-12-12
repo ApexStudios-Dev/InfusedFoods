@@ -1,6 +1,5 @@
 package dev.apexstudios.infusedfoods.data;
 
-import dev.apexstudios.infusedfoods.common.InfusedFoods;
 import dev.apexstudios.infusedfoods.common.util.InfusionEntries;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -12,7 +11,7 @@ import net.neoforged.neoforge.common.Tags;
 
 final class IFFluidTagsProvider extends TagsProvider<Fluid> {
     public IFFluidTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.FLUID, lookupProvider, InfusedFoods.ID);
+        super(output, Registries.FLUID, lookupProvider);
     }
 
     @Override
