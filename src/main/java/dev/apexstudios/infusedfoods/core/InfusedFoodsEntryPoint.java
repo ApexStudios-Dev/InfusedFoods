@@ -2,7 +2,7 @@ package dev.apexstudios.infusedfoods.core;
 
 import dev.apexstudios.infusedfoods.api.InfusedFoods;
 import dev.apexstudios.infusedfoods.api.InfusionCauldronInteractions;
-import dev.apexstudios.infusedfoods.api.PotionBucketResourcHandler;
+import dev.apexstudios.infusedfoods.api.PotionBucketResourceHandler;
 import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.item.Items;
@@ -57,7 +57,7 @@ public final class InfusedFoodsEntryPoint {
 
         modBus.addListener(RegisterCapabilitiesEvent.class, event -> event.registerItem(
                 Capabilities.Fluid.ITEM,
-                (_, access) -> new PotionBucketResourcHandler(access),
+                (_, access) -> new PotionBucketResourceHandler(access),
                 InfusedFoods.POTION_BUCKET
         ));
     }

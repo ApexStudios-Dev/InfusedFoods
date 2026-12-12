@@ -11,8 +11,8 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 // BucketResourceHandler is final, Modified for our usage only
-public final class PotionBucketResourcHandler extends ItemAccessResourceHandler<FluidResource> {
-    public PotionBucketResourcHandler(ItemAccess itemAccess) {
+public final class PotionBucketResourceHandler extends ItemAccessResourceHandler<FluidResource> {
+    public PotionBucketResourceHandler(ItemAccess itemAccess) {
         super(itemAccess, 1);
     }
 
