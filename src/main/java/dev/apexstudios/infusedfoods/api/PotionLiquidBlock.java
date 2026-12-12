@@ -21,7 +21,7 @@ public final class PotionLiquidBlock extends LiquidBlock implements EntityBlock 
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos pos, RandomSource random) {
         if(level.getBlockEntity(pos) instanceof PotionBlockEntity blockEntity) {
-            blockEntity.addParticles(level, random, blockState.getValue(LEVEL));
+            blockEntity.addParticles(level, random, blockState.getValue(LEVEL), true);
         }
     }
 }

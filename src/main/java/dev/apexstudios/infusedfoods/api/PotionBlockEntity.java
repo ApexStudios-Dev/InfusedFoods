@@ -64,12 +64,18 @@ public final class PotionBlockEntity extends ApexBlockEntity {
         potionContents.applyToLivingEntity(living, 1F);
     }
 
-    public void addParticles(Level level, RandomSource random, int fluidLevel) {
+    public void addParticles(Level level, RandomSource random, int fluidLevel, boolean fluid) {
         var particle = ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, potionContents.getColor());
 
         var x = worldPosition.getX() + .5D;
-        var y = worldPosition.getY() + .5D + (.25D * fluidLevel);
+        var y = worldPosition.getY() + .5D;
         var z = worldPosition.getZ() + .5D;
+
+        if(fluid) {
+            y += .25D - (.0625D * fluidLevel);
+        } else {
+            y += .25D * fluidLevel;
+        }
 
         for(var i = 0; i < 2; i ++) {
             var rand = random.nextInt(0, 4);
