@@ -11,7 +11,7 @@ import net.minecraft.world.item.alchemy.PotionIds;
 
 final class PotionTagProvider extends TagsProvider<Potion> {
     PotionTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.POTION, lookupProvider, InfusedFoods.ID);
+        super(output, Registries.POTION, lookupProvider);
     }
 
     @Override

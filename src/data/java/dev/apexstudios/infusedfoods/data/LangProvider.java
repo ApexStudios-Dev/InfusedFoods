@@ -12,7 +12,7 @@ import org.apache.commons.lang3.text.WordUtils;
 
 final class LangProvider extends LanguageProvider {
     LangProvider(PackOutput output) {
-        super(output, InfusedFoods.ID);
+        super(output);
     }
 
     @Override

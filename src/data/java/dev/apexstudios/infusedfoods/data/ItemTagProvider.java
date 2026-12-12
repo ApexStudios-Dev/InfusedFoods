@@ -13,7 +13,7 @@ import net.neoforged.neoforge.common.Tags;
 
 final class ItemTagProvider extends TagsProvider<Item> {
     ItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.ITEM, lookupProvider, InfusedFoods.ID);
+        super(output, Registries.ITEM, lookupProvider);
     }
 
     @SuppressWarnings("unchecked")

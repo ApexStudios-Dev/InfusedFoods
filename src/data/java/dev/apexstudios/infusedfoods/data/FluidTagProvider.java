@@ -12,7 +12,7 @@ import net.neoforged.neoforge.common.Tags;
 
 final class FluidTagProvider extends TagsProvider<Fluid> {
     FluidTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.FLUID, lookupProvider, InfusedFoods.ID);
+        super(output, Registries.FLUID, lookupProvider);
     }
 
     @Override
