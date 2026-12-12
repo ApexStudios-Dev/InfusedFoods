@@ -26,35 +26,50 @@ final class LangProvider extends LanguageProvider {
         add(InfusedFoods.INFUSION_BLACKLIST, "Infusion Blacklist");
         add(CreativeModeTabRegistrations.defaultTranslationKey(InfusedFoods.POTION_BUCKET_TAB), "Potion Buckets");
 
-        var prefix = InfusedFoods.POTION_BUCKET.value().getDescriptionId();
-        addEffect(prefix, Potions.AWKWARD, "Awkward Potion Bucket");
-        addEffect(prefix, "empty", "Uncraftable Potion Bucket");
-        addEffect(prefix, Potions.FIRE_RESISTANCE, LangProvider::bucketOf);
-        addEffect(prefix, Potions.HARMING, LangProvider::bucketOf);
-        addEffect(prefix, Potions.HEALING, LangProvider::bucketOf);
-        addEffect(prefix, Potions.INFESTED, LangProvider::bucketOf);
-        addEffect(prefix, Potions.INVISIBILITY, LangProvider::bucketOf);
-        addEffect(prefix, Potions.LEAPING, LangProvider::bucketOf);
-        // addEffect(prefix, Potions.LEVITATION, LangProvider::bucketOf);
-        addEffect(prefix, "levitation", LangProvider::bucketOf);
-        addEffect(prefix, Potions.LUCK, LangProvider::bucketOf);
-        addEffect(prefix, Potions.MUNDANE, "Mundane Potion Bucket");
-        addEffect(prefix, Potions.NIGHT_VISION, LangProvider::bucketOf);
-        addEffect(prefix, Potions.OOZING, LangProvider::bucketOf);
-        addEffect(prefix, Potions.POISON, LangProvider::bucketOf);
-        addEffect(prefix, Potions.REGENERATION, LangProvider::bucketOf);
-        addEffect(prefix, Potions.SLOW_FALLING, LangProvider::bucketOf);
-        addEffect(prefix, Potions.SLOWNESS, LangProvider::bucketOf);
-        addEffect(prefix, Potions.STRENGTH, LangProvider::bucketOf);
-        addEffect(prefix, Potions.SWIFTNESS, LangProvider::bucketOf);
-        addEffect(prefix, Potions.THICK, "Thick Potion Bucket");
-        addEffect(prefix, Potions.TURTLE_MASTER, LangProvider::bucketOf);
-        addEffect(prefix, Potions.WATER, "Water Bucket");
-        addEffect(prefix, Potions.WATER_BREATHING, LangProvider::bucketOf);
-        addEffect(prefix, Potions.WEAKNESS, LangProvider::bucketOf);
-        addEffect(prefix, Potions.WEAVING, LangProvider::bucketOf);
-        addEffect(prefix, Potions.WIND_CHARGED, LangProvider::bucketOf);
-        addEffect(prefix, Potions.FREEZING, LangProvider::bucketOf);
+        addEffects(
+                InfusedFoods.POTION_BUCKET.value().getDescriptionId(),
+                LangProvider::bucketOf,
+                name -> name + " Potion Bucket",
+                "Water Bucket"
+        );
+
+        addEffects(
+                InfusedFoods.POTION_FLUID.value().getDescriptionId(),
+                LangProvider::fluid,
+                name -> name + " Potion",
+                "Water"
+        );
+    }
+
+    private void addEffects(String prefix, Function<String, String> nameModifier, Function<String, String> simpleModifier, String water) {
+        addEffect(prefix, Potions.AWKWARD, simpleModifier.apply("Awkward"));
+        addEffect(prefix, "empty", simpleModifier.apply("Uncraftable"));
+        addEffect(prefix, Potions.FIRE_RESISTANCE, nameModifier);
+        addEffect(prefix, Potions.HARMING, nameModifier);
+        addEffect(prefix, Potions.HEALING, nameModifier);
+        addEffect(prefix, Potions.INFESTED, nameModifier);
+        addEffect(prefix, Potions.INVISIBILITY, nameModifier);
+        addEffect(prefix, Potions.LEAPING, nameModifier);
+        // addEffect(prefix, Potions.LEVITATION, nameModifier);
+        addEffect(prefix, "levitation", nameModifier);
+        addEffect(prefix, Potions.LUCK, nameModifier);
+        addEffect(prefix, Potions.MUNDANE, simpleModifier.apply("Mundane"));
+        addEffect(prefix, Potions.NIGHT_VISION, nameModifier);
+        addEffect(prefix, Potions.OOZING, nameModifier);
+        addEffect(prefix, Potions.POISON, nameModifier);
+        addEffect(prefix, Potions.REGENERATION, nameModifier);
+        addEffect(prefix, Potions.SLOW_FALLING, nameModifier);
+        addEffect(prefix, Potions.SLOWNESS, nameModifier);
+        addEffect(prefix, Potions.STRENGTH, nameModifier);
+        addEffect(prefix, Potions.SWIFTNESS, nameModifier);
+        addEffect(prefix, Potions.THICK, simpleModifier.apply("Thick"));
+        addEffect(prefix, Potions.TURTLE_MASTER, nameModifier);
+        addEffect(prefix, Potions.WATER, water);
+        addEffect(prefix, Potions.WATER_BREATHING, nameModifier);
+        addEffect(prefix, Potions.WEAKNESS, nameModifier);
+        addEffect(prefix, Potions.WEAVING, nameModifier);
+        addEffect(prefix, Potions.WIND_CHARGED, nameModifier);
+        addEffect(prefix, Potions.FREEZING, nameModifier);
     }
 
     private void addEffect(String prefix, Holder<Potion> holder, Function<String, String> nameModifier) {
@@ -83,5 +98,9 @@ final class LangProvider extends LanguageProvider {
 
     private static String bucketOf(String name) {
         return "Bucket of " + WordUtils.capitalize(name);
+    }
+
+    private static String fluid(String name) {
+        return WordUtils.capitalize(name) + " Potion";
     }
 }
