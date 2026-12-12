@@ -2,12 +2,14 @@ package dev.apexstudios.infusedfoods.api;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -15,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 public final class PotionFluid extends BaseFlowingFluid {
     public static final Identifier SOURCE_TEXTURE = InfusedFoods.POTION_FLUID.getId().withPrefix("block/");
@@ -24,6 +27,31 @@ public final class PotionFluid extends BaseFlowingFluid {
 
     PotionFluid(Properties properties) {
         super(properties, InfusedFoods.POTION_FLUID_BLOCK);
+    }
+
+    @Override
+    public FluidStack getFluidStackFromItemStack(ItemStack stack) {
+        var fluidStack = super.getFluidStackFromItemStack(stack);
+        fluidStack.copyFrom(DataComponents.POTION_CONTENTS, stack);
+        return fluidStack;
+    }
+
+    @Override
+    public FluidResource getFluidTypeFromLevel(BlockGetter level, BlockPos pos, FluidState fluidState) {
+        if(!(level.getBlockEntity(pos) instanceof PotionBlockEntity blockEntity)) {
+            return FluidResource.EMPTY;
+        }
+
+        return FluidResource.of(InfusedFoods.POTION_FLUID, DataComponentPatch.builder()
+                .set(DataComponents.POTION_CONTENTS, blockEntity.getPotionContents())
+                .build());
+    }
+
+    @Override
+    public void onPlace(LevelAccessor level, BlockPos pos, FluidState fluidState, FluidStack stack) {
+        if(level.getBlockEntity(pos) instanceof PotionBlockEntity blockEntity) {
+            blockEntity.setPotionContents(stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY));
+        }
     }
 
     @Override
@@ -72,6 +100,6 @@ public final class PotionFluid extends BaseFlowingFluid {
             return super.getDescription(stack);
         }
 
-        return potion.getName(".effect.");
+        return potion.getName(stack.getDescriptionId() + ".effect.");
     }
 }
