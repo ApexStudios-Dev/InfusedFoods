@@ -2,11 +2,9 @@ package dev.apexstudios.infusedfoods.core;
 
 import dev.apexstudios.infusedfoods.api.InfusedFoods;
 import dev.apexstudios.infusedfoods.api.InfusionCauldronInteractions;
-import dev.apexstudios.infusedfoods.api.PotionBucketResourceHandler;
 import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -14,8 +12,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.world.poi.ExtendPoiTypesEvent;
 import net.neoforged.neoforge.event.RegisterCauldronInteractionEvent;
-import net.neoforged.neoforge.fluids.FluidInstance;
-import net.neoforged.neoforge.fluids.RegisterCauldronFluidContentEvent;
+import net.neoforged.neoforge.transfer.fluid.BucketResourceHandler;
 
 @Mod(InfusedFoods.ID)
 public final class InfusedFoodsEntryPoint {
@@ -46,18 +43,11 @@ public final class InfusedFoodsEntryPoint {
             event.registerToAll(InfusedFoods.POTION_BUCKET.value(), InfusionCauldronInteractions.FILL_CAULDRON_FROM_BUCKET);
         });
 
-        modBus.addListener(RegisterCauldronFluidContentEvent.class, event -> event.register(
-                InfusedFoods.POTION_CAULDRON_BLOCK.value(),
-                InfusedFoods.POTION_FLUID.value(),
-                FluidInstance.BUCKET_VOLUME,
-                LayeredCauldronBlock.LEVEL
-        ));
-
         modBus.addListener(ExtendPoiTypesEvent.class, event -> event.addBlockToPoi(PoiTypeIds.LEATHERWORKER, InfusedFoods.POTION_CAULDRON_BLOCK.value()));
 
         modBus.addListener(RegisterCapabilitiesEvent.class, event -> event.registerItem(
                 Capabilities.Fluid.ITEM,
-                (_, access) -> new PotionBucketResourceHandler(access),
+                (_, access) -> new BucketResourceHandler(access),
                 InfusedFoods.POTION_BUCKET
         ));
     }

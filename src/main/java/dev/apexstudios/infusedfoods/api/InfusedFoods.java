@@ -13,7 +13,6 @@ import dev.apexstudios.registree.api.util.RecipeSerializerRegistrations;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -25,12 +24,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -90,16 +89,12 @@ public interface InfusedFoods {
                     .fogType(FogType.WATER)
                     .useCameraPositionForFogDetection()
                     .fallDistanceMultiplier(0F)
-                    .dripstoneTransferProbability(PointedDripstoneBlock.MINIMUM_TRANSFER_PROBABILITY_PER_RANDOM_TICK)
                     .pathfindable()
-                    .applyExtendedWaterProperties()
-                    .dripstoneTransfer(
-                            PointedDripstoneBlock.MINIMUM_TRANSFER_PROBABILITY_PER_RANDOM_TICK,
-                            ParticleTypes.DRIPPING_DRIPSTONE_WATER,
-                            POTION_CAULDRON_BLOCK,
-                            SoundEvents.POINTED_DRIPSTONE_DRIP_WATER_INTO_CAULDRON
-                    )
-                    .descriptionId(POTION_FLUID_BLOCK.getId().toLanguageKey("fluid"))
+                    .canExtinguish(true)
+                    .supportsBoating(true)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
+                    .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH)
+                    .canHydrate(true)
     );
 
     DeferredBlockEntityType<PotionBlockEntity> POTION_BLOCK_ENTITY = BlockEntityRegistrations.register(
